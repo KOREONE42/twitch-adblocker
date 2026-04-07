@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Twitch Ad Blocker",
+  "version": "1.0",
+  "description": "Blocks ads in Twitch streams.",
+  "permissions": [
+    "declarativeNetRequest",
+    "webNavigation",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.twitch.tv/*",
+    "*://*.twitchcdn.net/*"
+  ],
+  "icons": {
+    "128": "icon.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.twitch.tv/*"],
+      "js": ["vaft.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "background": {
+    "service_worker": "service-worker.js"
+  }
+}
